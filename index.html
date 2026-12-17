@@ -1,0 +1,905 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonder World | Explore More</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080b20;
+    color: white;
+    overflow-x: hidden;
+}
+
+button, a {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #6b35ff;
+    filter: blur(170px);
+    opacity: .3;
+    top: -150px;
+    left: -150px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #00d9ff;
+    filter: blur(170px);
+    opacity: .2;
+    bottom: -200px;
+    right: -150px;
+    z-index: -1;
+}
+
+/* COMMON */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 110px 8% 60px;
+    animation: appear .7s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.gradient {
+    background: linear-gradient(90deg,#00eaff,#a66cff,#ff65c7);
+    background-clip: text;
+    color: transparent;
+}
+
+.btn {
+    padding: 14px 30px;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#00d9ff,#9b5cff);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 30px #695bff;
+}
+
+h1 {
+    font-size: clamp(38px,6vw,75px);
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #c3c8e2;
+    line-height: 1.8;
+}
+
+/* SURVEY */
+
+#survey {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.survey-box {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 25px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 80px #0005;
+    animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+.survey-box h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.survey-box label {
+    display: block;
+    margin: 17px 0 7px;
+    color: #e2e5ff;
+}
+
+.survey-box input,
+.survey-box select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #ffffff30;
+    outline: none;
+    background: #171a38;
+    color: white;
+    font-size: 15px;
+}
+
+.survey-box input:focus,
+.survey-box select:focus {
+    border-color: #00ddff;
+    box-shadow: 0 0 12px #00ddff55;
+}
+
+.survey-box .btn {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    width: 100%;
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0b0e24dd;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #00eaff;
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    color: white;
+    font-size: 26px;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.hero-text p {
+    margin: 25px 0;
+}
+
+.hero-image {
+    font-size: 170px;
+    animation: float 4s infinite;
+    filter: drop-shadow(0 0 30px #7e5bff);
+}
+
+.small-title {
+    color: #00eaff;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin: 45px 0;
+}
+
+.stat {
+    padding: 25px;
+    text-align: center;
+    border-radius: 18px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff18;
+}
+
+.stat h2 {
+    color: #00eaff;
+    margin: 0;
+}
+
+/* CARDS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.card {
+    padding: 27px;
+    background: #ffffff0c;
+    border: 1px solid #ffffff20;
+    border-radius: 22px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-12px) rotate(-1deg);
+    border-color: #00eaff;
+    box-shadow: 0 15px 40px #00cfff20;
+}
+
+.card-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    height: 220px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+    background: linear-gradient(135deg,#30246e,#126b87);
+    transition: .4s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px #00eaff55;
+}
+
+/* QUIZ */
+
+.quiz-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 25px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.quiz-options button {
+    padding: 14px;
+    border-radius: 12px;
+    background: #20264b;
+    color: white;
+    text-align: left;
+    transition: .3s;
+}
+
+.quiz-options button:hover {
+    background: #5741a5;
+    transform: translateX(5px);
+}
+
+/* GAMES */
+
+.game-box {
+    text-align: center;
+    padding: 35px;
+    border-radius: 25px;
+    background: #ffffff0c;
+}
+
+.game-number {
+    font-size: 70px;
+    margin: 20px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+    padding: 40px;
+    border-radius: 25px;
+    background: #ffffff0c;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #9fa7cb;
+    border-top: 1px solid #ffffff15;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 15px;
+        left: 15px;
+        background: #151936;
+        padding: 25px;
+        border-radius: 15px;
+        flex-direction: column;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .hero-image {
+        font-size: 110px;
+    }
+
+    .cards, .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 100px 6% 40px;
+    }
+}
+
+@media(min-width:600px) and (max-width:850px) {
+    .cards, .gallery {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE: SURVEY -->
+
+<section id="survey">
+    <div class="survey-box">
+        <div class="small-title">WELCOME TO WONDER WORLD</div>
+        <h1>Let's <span class="gradient">Discover!</span></h1>
+        <p>Biz bilan yangi dunyoni kashf eting. Avval o'zingiz haqingizda bir oz ma'lumot bering!</p>
+
+        <form id="surveyForm">
+            <label>Ismingiz</label>
+            <input id="username" type="text" placeholder="Ismingizni kiriting" required>
+
+            <label>Yoshingiz</label>
+            <input id="age" type="number" min="5" max="100" placeholder="Yoshingiz" required>
+
+            <label>Qaysi mavzu sizga qiziq?</label>
+            <select id="interest" required>
+                <option value="">Tanlang</option>
+                <option>Technology</option>
+                <option>Science</option>
+                <option>Travel</option>
+                <option>Space</option>
+                <option>Games</option>
+                <option>Art</option>
+            </select>
+
+            <label>Saytdan maqsadingiz?</label>
+            <select id="goal" required>
+                <option value="">Tanlang</option>
+                <option>Yangi bilim olish</option>
+                <option>Dam olish</option>
+                <option>O'yin o'ynash</option>
+                <option>Qiziqarli ma'lumotlar</option>
+            </select>
+
+            <button class="btn" type="submit">
+                ENTER THE WORLD ✨
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- NAVIGATION -->
+
+<nav id="navbar" style="display:none">
+    <div class="logo">WONDER<span class="gradient">WORLD.</span></div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('discover')">Discover</a></li>
+        <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+        <li><a href="#" onclick="showPage('quiz')">Quiz</a></li>
+        <li><a href="#" onclick="showPage('games')">Games</a></li>
+        <li><a href="#" onclick="showPage('about')">About</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    </ul>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HOME -->
+
+<main id="mainSite" style="display:none">
+
+<section class="page active" id="home">
+    <div class="hero">
+        <div class="hero-text">
+            <div class="small-title">A WORLD FULL OF POSSIBILITIES</div>
+            <h1>Explore the <span class="gradient">Unknown.</span></h1>
+            <p>Har bir kun yangi imkoniyat. Yangi bilimlar, qiziqarli faktlar, ajoyib o'yinlar va kashfiyotlar sizni kutmoqda!</p>
+            <button class="btn" onclick="showPage('discover')">START EXPLORING →</button>
+        </div>
+        <div class="hero-image">🌌</div>
+    </div>
+
+    <div class="stats">
+        <div class="stat"><h2>∞</h2><p>Possibilities</p></div>
+        <div class="stat"><h2>7</h2><p>Sections</p></div>
+        <div class="stat"><h2>100%</h2><p>Adventure</p></div>
+    </div>
+
+    <div class="section-heading">
+        <h2>What will you <span class="gradient">discover?</span></h2>
+        <p>Choose your adventure!</p>
+    </div>
+
+    <div class="cards">
+        <div class="card" onclick="showPage('discover')">
+            <div class="card-icon">🚀</div>
+            <h3>Explore</h3>
+            <p>Discover something new every day.</p>
+        </div>
+        <div class="card" onclick="showPage('quiz')">
+            <div class="card-icon">🧠</div>
+            <h3>Challenge</h3>
+            <p>Test your knowledge and skills.</p>
+        </div>
+        <div class="card" onclick="showPage('games')">
+            <div class="card-icon">🎮</div>
+            <h3>Play</h3>
+            <p>Have fun with interactive games.</p>
+        </div>
+    </div>
+</section>
+
+<!-- DISCOVER -->
+
+<section class="page" id="discover">
+    <div class="section-heading">
+        <div class="small-title">KNOWLEDGE IS POWER</div>
+        <h1>Discover <span class="gradient">More.</span></h1>
+        <p>Atrofimizdagi dunyo ajoyib hodisalarga boy!</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">🌌</div>
+            <h3>Space</h3>
+            <p>Koinotda milliardlab galaktikalar mavjud. Har birida juda ko'p yulduzlar bor!</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧬</div>
+            <h3>Science</h3>
+            <p>Inson tanasi trillionlab hujayralardan tashkil topgan.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🤖</div>
+            <h3>Technology</h3>
+            <p>Sun'iy intellekt ko'plab murakkab vazifalarni bajarishda yordam beradi.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🌊</div>
+            <h3>Ocean</h3>
+            <p>Dunyo okeanlari juda ko'p sirlarni o'zida saqlaydi.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🌍</div>
+            <h3>Earth</h3>
+            <p>Yer Quyosh atrofida harakatlanadi.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Energy</h3>
+            <p>Energiya tabiatdagi barcha jarayonlarda muhim rol o'ynaydi.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="page" id="gallery">
+    <div class="section-heading">
+        <div class="small-title">VISUAL EXPERIENCE</div>
+        <h1>Our <span class="gradient">Gallery.</span></h1>
+        <p>Amazing places and beautiful ideas.</p>
+    </div>
+
+    <div class="gallery">
+        <div class="gallery-item">🌌</div>
+        <div class="gallery-item">🏝️</div>
+        <div class="gallery-item">🌠</div>
+        <div class="gallery-item">🏔️</div>
+        <div class="gallery-item">🚀</div>
+        <div class="gallery-item">🌊</div>
+        <div class="gallery-item">🌸</div>
+        <div class="gallery-item">🏙️</div>
+        <div class="gallery-item">🪐</div>
+    </div>
+</section>
+
+<!-- QUIZ -->
+
+<section class="page" id="quiz">
+    <div class="section-heading">
+        <div class="small-title">TEST YOUR BRAIN</div>
+        <h1>Smart <span class="gradient">Quiz.</span></h1>
+        <p>Bilimingizni sinab ko'ring!</p>
+    </div>
+
+    <div class="quiz-box">
+        <h3 id="question">1. Quyosh nima?</h3>
+        <div class="quiz-options" id="options"></div>
+        <p id="quizResult">Savollarga javob bering!</p>
+        <button class="btn" onclick="nextQuestion()">NEXT QUESTION →</button>
+    </div>
+</section>
+
+<!-- GAMES -->
+
+<section class="page" id="games">
+    <div class="section-heading">
+        <h1>Mini <span class="gradient">Games.</span></h1>
+        <p>Let's play something interesting!</p>
+    </div>
+
+    <div class="game-box">
+        <h2>🎲 Number Challenge</h2>
+        <p>1 dan 10 gacha bo'lgan sonni toping!</p>
+        <div class="game-number">❓</div>
+        <input id="guess" type="number" min="1" max="10" placeholder="Sonni kiriting"
+        style="padding:13px;border-radius:10px;width:180px">
+        <br><br>
+        <button class="btn" onclick="playGame()">CHECK</button>
+        <p id="gameResult" style="margin-top:20px"></p>
+        <button class="btn" style="margin-top:15px" onclick="resetGame()">NEW GAME ↻</button>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+    <div class="section-heading">
+        <div class="small-title">OUR STORY</div>
+        <h1>About <span class="gradient">Us.</span></h1>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">✨</div>
+        <h2>Welcome to Wonder World!</h2>
+        <p>Wonder World — bilim, ijodkorlik va qiziqarli tajribalarni birlashtirgan interaktiv loyiha. Bizning maqsadimiz odamlarni yangi narsalarni o'rganishga va dunyoni boshqacha ko'rishga undash.</p>
+        <br>
+        <h3>Our Mission</h3>
+        <p>Learn something new. Explore something different. Be creative!</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="page" id="contact">
+    <div class="contact-box">
+        <div class="card-icon">💌</div>
+        <h1>Stay <span class="gradient">Connected.</span></h1>
+        <p>Saytimiz haqida fikringizni yozib qoldiring.</p>
+
+        <form id="contactForm">
+            <input id="feedback" type="text" required
+            placeholder="Fikringizni yozing..."
+            style="width:100%;padding:15px;margin:25px 0;border-radius:10px">
+            <button class="btn" type="submit">SEND MESSAGE ✨</button>
+        </form>
+        <p id="contactResult"></p>
+    </div>
+</section>
+
+<footer>
+    <h3>WONDER WORLD ✨</h3>
+    <p>Explore More. Dream Bigger. Discover Everything.</p>
+    <p>© 2026 Wonder World. All rights reserved.</p>
+</footer>
+
+</main>
+
+<script>
+
+// SURVEY FUNCTION
+
+document.getElementById("surveyForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("username").value.trim();
+    const age = Number(document.getElementById("age").value);
+
+    if (!name || age < 5 || age > 100) {
+        alert("Ma'lumotlarni to'g'ri kiriting!");
+        return;
+    }
+
+    document.getElementById("survey").style.display = "none";
+    document.getElementById("navbar").style.display = "flex";
+    document.getElementById("mainSite").style.display = "block";
+
+    document.querySelector("#home .hero-text h1").innerHTML =
+        'Welcome, <span class="gradient">' + escapeHTML(name) + '!</span>';
+
+    showPage("home");
+});
+
+// SAFE TEXT
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.getElementById("navLinks").classList.remove("show");
+
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// MOBILE MENU
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+// QUIZ
+
+const questions = [
+    {
+        q:"1. Quyosh nima?",
+        a:["Sayyora","Yulduz","Oy","Kometa"],
+        correct:1
+    },
+    {
+        q:"2. Yerning tabiiy yo'ldoshi nima?",
+        a:["Mars","Quyosh","Oy","Venera"],
+        correct:2
+    },
+    {
+        q:"3. Suvning kimyoviy formulasi?",
+        a:["CO2","H2O","O2","NaCl"],
+        correct:1
+    },
+    {
+        q:"4. Eng katta okean qaysi?",
+        a:["Atlantika","Hind","Tinch","Shimoliy Muz"],
+        correct:2
+    }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+    answered = false;
+    const q = questions[current];
+
+    document.getElementById("question").innerText = q.q;
+    document.getElementById("quizResult").innerText = "Javobingizni tanlang!";
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.a.forEach((answer,index) => {
+        const btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = () => checkAnswer(index);
+        options.appendChild(btn);
+    });
+}
+
+function checkAnswer(index) {
+    if (answered) return;
+    answered = true;
+
+    if (index === questions[current].correct) {
+        score++;
+        document.getElementById("quizResult").innerText = "🎉 To'g'ri javob!";
+    } else {
+        document.getElementById("quizResult").innerText =
+            "❌ Noto'g'ri! To'g'ri javob: " +
+            questions[current].a[questions[current].correct];
+    }
+}
+
+function nextQuestion() {
+    if (!answered) {
+        alert("Avval javobni tanlang!");
+        return;
+    }
+
+    current++;
+
+    if (current >= questions.length) {
+        document.getElementById("question").innerText =
+            "Quiz tugadi! Natijangiz: " + score + "/" + questions.length;
+
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("quizResult").innerText =
+            "Ajoyib! Yana urinib ko'ring.";
+
+        const btn = document.querySelector("#quiz .quiz-box > .btn");
+        btn.innerText = "PLAY AGAIN ↻";
+        btn.onclick = restartQuiz;
+        return;
+    }
+
+    renderQuestion();
+}
+
+function restartQuiz() {
+    current = 0;
+    score = 0;
+
+    const btn = document.querySelector("#quiz .quiz-box > .btn");
+    btn.innerText = "NEXT QUESTION →";
+    btn.onclick = nextQuestion;
+
+    renderQuestion();
+}
+
+renderQuestion();
+
+// NUMBER GAME
+
+let secret = Math.floor(Math.random()*10)+1;
+
+function playGame() {
+    const guess = Number(document.getElementById("guess").value);
+    const result = document.getElementById("gameResult");
+
+    if (!Number.isInteger(guess) || guess < 1 || guess > 10) {
+        result.innerText = "1 dan 10 gacha son kiriting!";
+        return;
+    }
+
+    if (guess === secret) {
+        result.innerText = "🎉 Tabriklaymiz! To'g'ri topdingiz!";
+    } else if (guess < secret) {
+        result.innerText = "⬆️ Kattaroq sonni sinab ko'ring!";
+    } else {
+        result.innerText = "⬇️ Kichikroq sonni sinab ko'ring!";
+    }
+}
+
+function resetGame() {
+    secret = Math.floor(Math.random()*10)+1;
+    document.getElementById("guess").value = "";
+    document.getElementById("gameResult").innerText = "Yangi o'yin boshlandi!";
+}
+
+// CONTACT FORM
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    document.getElementById("contactResult").innerText =
+        "✨ Fikringiz qabul qilindi! Rahmat!";
+
+    document.getElementById("feedback").value = "";
+});
+
+</script>
+
+</body>
+</html>
